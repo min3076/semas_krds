@@ -1,0 +1,213 @@
+/**
+ * Cards Component
+ * 충청남도교육청 단위학교 사업선택제 시스템
+ *
+ * 카드 컴포넌트 스타일
+ */
+
+/* ==================== Basic Card ==================== */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  padding: var(--spacing-lg);
+  background: var(--gray-100);
+  border-bottom: 1px solid var(--gray-300);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+}
+
+.card-body {
+  padding: var(--spacing-lg);
+}
+
+.card-footer {
+  padding: var(--spacing-lg);
+  background: var(--gray-100);
+  border-top: 1px solid var(--gray-300);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.card-title {
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+}
+
+.card-subtitle {
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: var(--font-sm);
+  color: var(--gray-600);
+}
+
+.card-text {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--gray-700);
+  line-height: var(--leading-relaxed);
+}
+
+.card-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================== Attachment Card ==================== */
+
+.attachment-card {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.attachment-card:hover {
+  background: var(--gray-200);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.attachment-icon {
+  font-size: 2rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.attachment-info {
+  flex: 1;
+}
+
+.attachment-name {
+  font-weight: var(--font-semibold);
+  font-size: var(--font-base);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-xs);
+}
+
+.attachment-meta {
+  font-size: var(--font-xs);
+  color: var(--gray-600);
+}
+
+.attachment-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ==================== Info Card ==================== */
+
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.info-card.success {
+  border-left-color: var(--success);
+}
+
+.info-card.warning {
+  border-left-color: var(--warning);
+}
+
+.info-card.danger {
+  border-left-color: var(--danger);
+}
+
+.info-card.info {
+  border-left-color: var(--info);
+}
+
+/* ==================== Stat Card ==================== */
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-value {
+  font-size: var(--font-4xl);
+  font-weight: var(--font-bold);
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.stat-label {
+  font-size: var(--font-sm);
+  color: var(--gray-600);
+  font-weight: var(--font-medium);
+}
+
+/* ==================== Card Grid ==================== */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.card-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ==================== Responsive ==================== */
+
+@media (max-width: 992px) {
+  .card-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid,
+  .card-grid-2,
+  .card-grid-3,
+  .card-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .attachment-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}

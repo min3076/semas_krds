@@ -1,0 +1,40 @@
+{
+  "pageTitle": "게시글 상세보기",
+  "item": {
+    "id": 1,
+    "title": "2025년 사업선택제 운영 매뉴얼",
+    "author": "관리자",
+    "createdAt": "2025-10-21T09:00:00",
+    "viewCount": 245,
+    "content": "<h4>2025년 사업선택제 운영 매뉴얼</h4><p>본 매뉴얼은 2025년 단위학교 사업선택제 운영을 위한 지침서입니다.</p><h5>1. 사업 개요</h5><p>단위학교 사업선택제는 학교의 자율성과 책무성을 강화하고, 교육 수요자 중심의 맞춤형 교육을 실현하기 위한 제도입니다.</p><h5>2. 신청 절차</h5><ol><li>사업 공모 확인</li><li>사업 계획서 작성</li><li>온라인 신청서 제출</li><li>심사 및 선정</li><li>사업 실행</li></ol><h5>3. 유의사항</h5><ul><li>신청 기한을 반드시 준수해야 합니다.</li><li>예산 계획은 구체적으로 작성해야 합니다.</li><li>결과보고서는 사업 종료 후 1개월 이내 제출해야 합니다.</li></ul><p>기타 문의사항은 담당 장학사에게 연락 주시기 바랍니다.</p>",
+    "attachments": [
+      {
+        "id": 1,
+        "fileName": "2025년_사업선택제_운영_매뉴얼.pdf",
+        "fileExtension": "pdf",
+        "fileSize": 2097152,
+        "fileSizeFormatted": "2.0 MB",
+        "downloadUrl": "#"
+      },
+      {
+        "id": 2,
+        "fileName": "사업계획서_양식.hwp",
+        "fileExtension": "hwp",
+        "fileSize": 524288,
+        "fileSizeFormatted": "512 KB",
+        "downloadUrl": "#"
+      }
+    ]
+  },
+  "navigation": {
+    "prevItem": {
+      "id": 2,
+      "title": "2024년 결과보고서 제출 안내"
+    },
+    "nextItem": {
+      "id": 3,
+      "title": "사업선택제 FAQ 모음"
+    }
+  },
+  "canEdit": true
+}

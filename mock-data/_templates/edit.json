@@ -1,0 +1,32 @@
+{
+  "pageTitle": "공지사항 수정",
+  "breadcrumb": "홈 > 게시판 > 공지사항 > 수정",
+  "isEditMode": true,
+  "categories": [
+    { "value": "notice", "label": "공지사항" },
+    { "value": "news", "label": "소식" },
+    { "value": "event", "label": "행사" },
+    { "value": "etc", "label": "기타" }
+  ],
+  "item": {
+    "id": 1,
+    "category": "notice",
+    "title": "2025년 단위학교 사업선택제 운영 안내",
+    "content": "2025년 단위학교 사업선택제 운영에 대해 안내드립니다.\n\n1. 사업 신청 기간: 2025-03-01 ~ 2025-03-31\n2. 대상: 도내 모든 초·중·고등학교\n3. 신청 방법: 시스템을 통한 온라인 신청\n\n자세한 내용은 첨부 파일을 참고하시기 바랍니다.",
+    "isPinned": true,
+    "attachments": [
+      {
+        "id": 1,
+        "fileName": "2025년_사업선택제_운영_안내.pdf",
+        "fileSize": 1024000,
+        "fileSizeFormatted": "1.0 MB"
+      },
+      {
+        "id": 2,
+        "fileName": "신청_양식.hwp",
+        "fileSize": 512000,
+        "fileSizeFormatted": "500 KB"
+      }
+    ]
+  }
+}

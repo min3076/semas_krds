@@ -1,0 +1,600 @@
+/**
+ * Proposal CSS - 사업 관련 전용 스타일
+ * 충청남도교육청 단위학교 사업선택제 시스템
+ *
+ * 사업 신청, 공모사업, 결과보고 전용 스타일
+ * 사용법: <link href="../../assets/css/proposal.css" rel="stylesheet">
+ */
+
+/* ==================== Proposal Type Tabs ==================== */
+
+.proposal-type-tabs {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.proposal-type-item {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--white);
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  color: var(--gray-700);
+  font-weight: var(--font-medium);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.proposal-type-item:hover {
+  background: var(--gray-100);
+  border-color: var(--primary);
+}
+
+.proposal-type-item.active {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+  font-weight: var(--font-semibold);
+}
+
+/* ==================== Proposal Info Section ==================== */
+
+.proposal-info-section {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.proposal-info-header {
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.proposal-info-title {
+  font-size: var(--font-2xl);
+  font-weight: var(--font-bold);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-sm);
+}
+
+.proposal-info-subtitle {
+  font-size: var(--font-base);
+  color: var(--gray-600);
+}
+
+.proposal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.proposal-info-item {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.proposal-info-label {
+  font-weight: var(--font-semibold);
+  color: var(--gray-700);
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.proposal-info-value {
+  color: var(--gray-900);
+  flex: 1;
+}
+
+/* ==================== Proposal Status Badge ==================== */
+
+.proposal-status {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  font-weight: var(--font-semibold);
+}
+
+.proposal-status.recruiting {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.proposal-status.scheduled {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border: 1px solid var(--info-border);
+}
+
+.proposal-status.closed {
+  background: var(--gray-200);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-400);
+}
+
+.proposal-status.approved {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.proposal-status.rejected {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.proposal-status.pending {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border: 1px solid var(--warning-border);
+}
+
+/* ==================== Budget Plan Section ==================== */
+
+.budget-plan-section {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.budget-plan-title {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.budget-item {
+  display: grid;
+  grid-template-columns: 50px 2fr 3fr 150px 80px;
+  gap: var(--spacing-sm);
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.budget-item-no {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-semibold);
+  font-size: var(--font-sm);
+}
+
+.budget-item .form-control {
+  margin: 0;
+}
+
+.budget-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--primary-light);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-md);
+  margin-top: var(--spacing-md);
+}
+
+.budget-total-label {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--primary-dark);
+}
+
+.budget-total-value {
+  font-size: var(--font-2xl);
+  font-weight: var(--font-bold);
+  color: var(--primary);
+}
+
+/* ==================== Approval Line Section ==================== */
+
+.approval-line-section {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.approval-line-title {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.approval-steps {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: space-between;
+}
+
+.approval-step {
+  flex: 1;
+  background: var(--gray-100);
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+  position: relative;
+}
+
+.approval-step::after {
+  content: '→';
+  position: absolute;
+  right: -1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--font-2xl);
+  color: var(--gray-400);
+}
+
+.approval-step:last-child::after {
+  display: none;
+}
+
+.approval-step.active {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.approval-step.completed {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.approval-step-label {
+  font-weight: var(--font-semibold);
+  color: var(--gray-700);
+  margin-bottom: var(--spacing-sm);
+}
+
+.approval-step-name {
+  font-size: var(--font-base);
+  color: var(--gray-900);
+}
+
+/* ==================== Approver Selection Cards ==================== */
+
+.approval-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.approval-section label {
+  display: block;
+  margin-bottom: var(--spacing-md);
+  font-weight: var(--font-semibold);
+  color: var(--gray-800);
+}
+
+.approval-fixed {
+  background: var(--gray-100);
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  color: var(--gray-700);
+  font-weight: var(--font-medium);
+}
+
+.approver-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.approver-card {
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  position: relative;
+  padding-top: 2.5rem;
+}
+
+.approver-card:hover:not(.drafter-card) {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+.approver-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-light, #f0f3ff);
+}
+
+/* 선택 해제된 카드 (disabled 스타일) */
+.approver-card:not(.selected):not(.drafter-card) {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+  opacity: 0.5;
+}
+
+.approver-card:not(.selected):not(.drafter-card) .name,
+.approver-card:not(.selected):not(.drafter-card) .role {
+  color: var(--gray-500);
+}
+
+.approver-card:not(.selected):not(.drafter-card) .approval-label {
+  background: var(--gray-400);
+}
+
+.approver-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: var(--primary);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.approver-card .name {
+  font-weight: var(--font-semibold);
+  font-size: var(--font-base);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-xs);
+}
+
+.approver-card .role {
+  font-size: var(--font-sm);
+  color: var(--gray-600);
+  margin-bottom: var(--spacing-xs);
+}
+
+.approver-card .department {
+  font-size: var(--font-sm);
+  color: var(--gray-500);
+}
+
+.approver-card .approval-label {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: var(--primary);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-sm);
+  font-weight: var(--font-semibold);
+}
+
+.approver-card .drafter-label {
+  background: var(--gray-600);
+}
+
+.approver-card.drafter-card {
+  border-color: var(--gray-500);
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  opacity: 1;
+}
+
+.approver-card.drafter-card .name,
+.approver-card.drafter-card .role {
+  color: var(--gray-700);
+}
+
+.approval-preview {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+}
+
+.approval-preview h5 {
+  margin-bottom: var(--spacing-md);
+  color: var(--gray-800);
+  font-size: var(--font-lg);
+}
+
+/* ==================== Proposal Table ==================== */
+
+.proposal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.proposal-table th {
+  background: var(--gray-100);
+  color: var(--gray-800);
+  font-weight: var(--font-semibold);
+  padding: var(--spacing-md);
+  text-align: left;
+  border-bottom: 2px solid var(--gray-300);
+}
+
+.proposal-table td {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.proposal-table tr:hover {
+  background: var(--gray-50);
+}
+
+/* ==================== Supervisor Info ==================== */
+
+.supervisor-info {
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-left: 4px solid var(--info);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.supervisor-info-title {
+  font-size: var(--font-base);
+  font-weight: var(--font-semibold);
+  color: var(--info-text);
+  margin-bottom: var(--spacing-md);
+}
+
+.supervisor-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.supervisor-info-item {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.supervisor-info-label {
+  font-weight: var(--font-medium);
+  color: var(--gray-700);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.supervisor-info-value {
+  color: var(--gray-900);
+}
+
+/* ==================== Proposal Form ==================== */
+
+.proposal-form .form-section {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-section-title {
+  font-size: var(--font-xl);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+/* ==================== File Upload Section ==================== */
+
+.file-upload-section {
+  background: var(--gray-100);
+  border: 2px dashed var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  transition: all var(--transition-base);
+}
+
+.file-upload-section:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.file-upload-icon {
+  font-size: var(--font-4xl);
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.file-upload-text {
+  font-size: var(--font-base);
+  color: var(--gray-700);
+  margin-bottom: var(--spacing-sm);
+}
+
+.file-upload-hint {
+  font-size: var(--font-sm);
+  color: var(--gray-600);
+}
+
+.file-list {
+  margin-top: var(--spacing-lg);
+  text-align: left;
+}
+
+.file-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ==================== Responsive ==================== */
+
+@media (max-width: 992px) {
+  .proposal-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .supervisor-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-item {
+    grid-template-columns: 1fr;
+  }
+
+  .approval-steps {
+    flex-direction: column;
+  }
+
+  .approval-step::after {
+    content: '↓';
+    right: auto;
+    bottom: -1.5rem;
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .proposal-type-tabs {
+    overflow-x: auto;
+  }
+
+  .proposal-info-label {
+    width: 100px;
+    font-size: var(--font-sm);
+  }
+
+  .budget-total {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+}

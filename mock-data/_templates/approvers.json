@@ -1,0 +1,28 @@
+{
+  "currentUser": {
+    "id": 100,
+    "name": "홍길동",
+    "role": "교사",
+    "schoolName": "충남고등학교"
+  },
+  "approvalLine": [
+    {
+      "id": 2,
+      "name": "김교감",
+      "role": "교감",
+      "schoolName": "충남고등학교"
+    },
+    {
+      "id": 3,
+      "name": "박교감",
+      "role": "교감",
+      "schoolName": "충남고등학교"
+    },
+    {
+      "id": 10,
+      "name": "최교장",
+      "role": "교장",
+      "schoolName": "충남고등학교"
+    }
+  ]
+}

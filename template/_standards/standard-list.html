@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <title th:text="${pageTitle}">일반 목록</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="../../assets/css/main.css" rel="stylesheet">
+  <link href="../../assets/css/board.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container-fluid p-4">
+
+    <!-- 페이지 헤더 -->
+    <div class="page-header">
+      <h1>
+        <i class="bi bi-list-ul"></i>
+        <span th:text="${pageTitle}">일반 목록</span>
+      </h1>
+    </div>
+
+    <!-- 검색 영역 -->
+    <div class="search-section">
+      <div class="search-row">
+        <select class="form-select" id="searchType" style="width: 150px;">
+          <option th:each="type : ${searchTypes}"
+                  th:value="${type.value}"
+                  th:text="${type.label}"
+                  th:selected="${type.value == selectedSearchType}">
+            전체
+          </option>
+        </select>
+        <input type="text"
+               class="form-control"
+               id="searchKeyword"
+               th:value="${searchKeyword}"
+               placeholder="검색어 입력"
+               style="flex: 1;">
+        <button type="button"
+                class="btn btn-primary"
+                onclick="searchItems()"
+                style="width: 100px;">
+          <i class="bi bi-search"></i> <span th:text="'검색'">검색</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 테이블 영역 -->
+    <div class="table-section">
+      <!-- 상단 액션 바 -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-muted">
+            총 <strong th:text="${pagination.totalCount}" id="totalCount">0</strong>건
+          </span>
+          <div class="d-flex align-items-center gap-2">
+            <label for="itemsPerPage" class="text-muted mb-0 text-nowrap" th:text="'페이지당'">페이지당</label>
+            <select class="form-select form-select-sm" id="itemsPerPage" style="width: 100px;">
+              <option value="10" selected>10개</option>
+              <option value="15">15개</option>
+              <option value="30">30개</option>
+              <option value="100">100개</option>
+            </select>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-success" onclick="location.href='create.html'">
+            <i class="bi bi-plus-circle"></i> <span th:text="'등록'">등록</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="downloadExcel()">
+            <i class="bi bi-file-earmark-excel"></i> <span th:text="'엑셀 다운로드'">엑셀 다운로드</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 테이블 -->
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th style="width: 58%">제목</th>
+            <th style="width: 15%">작성자</th>
+            <th style="width: 12%">등록일</th>
+            <th style="width: 8%">조회</th>
+            <th style="width: 7%">첨부</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 데이터 없을 때 -->
+          <tr th:if="${#lists.isEmpty(items)}">
+            <td colspan="5" class="text-center py-5 text-muted">
+              <span th:text="'등록된 항목이 없습니다.'">등록된 항목이 없습니다.</span>
+            </td>
+          </tr>
+
+          <!-- 데이터 있을 때 -->
+          <tr th:each="item, iterStat : ${items}"
+              th:unless="${#lists.isEmpty(items)}"
+              th:classappend="${item.isPinned} ? 'pinned' : ''">
+            <td class="text-start">
+              <span th:if="${item.isPinned}"
+                    class="badge bg-danger me-2" th:text="'공지'">공지</span>
+              <a th:href="@{/view(id=${item.id})}"
+                 class="text-decoration-none"
+                 th:text="${item.title}">
+                항목 제목
+              </a>
+              <span th:if="${item.isNew}" class="badge bg-success ms-2">New</span>
+            </td>
+            <td class="text-center" th:text="${item.author}">작성자</td>
+            <td class="text-center" th:text="${#temporals.format(item.createdAt, 'yyyy-MM-dd')}">2025-10-21</td>
+            <td class="text-center" th:text="${item.viewCount}">0</td>
+            <td class="text-center">
+              <i th:if="${item.hasAttachment}" class="bi bi-paperclip"></i>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 페이징 -->
+      <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" th:classappend="${pagination.currentPage == 1} ? 'disabled' : ''">
+            <a class="page-link"
+               th:href="@{/list(page=${pagination.currentPage - 1})}"
+               aria-label="Previous">
+              <span aria-hidden="true">&laquo;</span>
+            </a>
+          </li>
+
+          <li th:each="pageNum : ${#numbers.sequence(pagination.startPage, pagination.endPage)}"
+              class="page-item"
+              th:classappend="${pageNum == pagination.currentPage} ? 'active' : ''">
+            <a class="page-link"
+               th:href="@{/list(page=${pageNum})}"
+               th:text="${pageNum}">1</a>
+          </li>
+
+          <li class="page-item"
+              th:classappend="${pagination.currentPage == pagination.totalPages} ? 'disabled' : ''">
+            <a class="page-link"
+               th:href="@{/list(page=${pagination.currentPage + 1})}"
+               aria-label="Next">
+              <span aria-hidden="true">&raquo;</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Live Server 전용 (Spring Boot에서 자동 제거) -->
+  <script th:remove="all" src="../../assets/js/api.js"></script>
+  <script th:remove="all" src="../../assets/js/common.js"></script>
+  <script th:remove="all" src="../../assets/js/board.js"></script>
+
+  <!-- 페이지별 렌더링 스크립트 -->
+  <script th:remove="all">
+    let paginationController;
+    let allItems = [];
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      try {
+        // 표준 템플릿용 JSON 명시적 로드
+        const data = await loadMockData('_templates/list.json');
+        allItems = data.items || [];
+        renderPage(data);
+        initPagination();
+      } catch (error) {
+        console.error('렌더링 오류:', error);
+      }
+    });
+
+    function renderPage(data) {
+      // 공통 렌더링
+      document.title = data.pageTitle;
+      document.querySelector('h1 span').textContent = data.pageTitle;
+
+      // 검색 타입 렌더링
+      const searchTypeSelect = document.querySelector('#searchType');
+      if (searchTypeSelect && data.searchTypes) {
+        searchTypeSelect.innerHTML = '';
+        data.searchTypes.forEach(type => {
+          const option = document.createElement('option');
+          option.value = type.value;
+          option.textContent = type.label;
+          if (type.value === data.selectedSearchType) {
+            option.selected = true;
+          }
+          searchTypeSelect.appendChild(option);
+        });
+      }
+
+      // 검색 키워드
+      const searchKeywordInput = document.querySelector('#searchKeyword');
+      if (searchKeywordInput && data.searchKeyword) {
+        searchKeywordInput.value = data.searchKeyword;
+      }
+    }
+
+    function initPagination() {
+      // ClientPagination 초기화
+      paginationController = new ClientPagination(allItems, {
+        pageSize: 10,
+        onPageChange: (pageItems, paginationInfo) => {
+          updateList(pageItems, paginationInfo);
+        }
+      });
+
+      // 페이지당 항목수 변경 이벤트
+      const itemsPerPageSelect = document.querySelector('#itemsPerPage');
+      if (itemsPerPageSelect) {
+        itemsPerPageSelect.addEventListener('change', (e) => {
+          paginationController.setPageSize(e.target.value);
+        });
+      }
+
+      // 초기 렌더링
+      updateList(paginationController.getCurrentPageItems(), paginationController.getPaginationInfo());
+    }
+
+    function updateList(pageItems, paginationInfo) {
+      // 목록 렌더링
+      renderBoardList(pageItems, {
+        tableBodySelector: 'tbody',
+        noDataMessage: '등록된 항목이 없습니다.',
+        onItemClick: (item) => {
+          window.location.href = `view.html?id=${item.id}`;
+        }
+      });
+
+      // 총 건수 업데이트
+      const totalCountEl = document.querySelector('#totalCount');
+      if (totalCountEl) {
+        totalCountEl.textContent = formatNumber(paginationInfo.totalCount);
+      }
+
+      // 페이징 렌더링
+      renderBoardPagination(paginationInfo, '.pagination', (page) => {
+        paginationController.setPage(page);
+      });
+    }
+
+    function searchItems() {
+      const searchType = document.querySelector('#searchType').value;
+      const searchKeyword = document.querySelector('#searchKeyword').value.trim();
+
+      if (!searchKeyword) {
+        alertMessage('검색어를 입력해주세요.', 'warning');
+        return;
+      }
+
+      const params = new URLSearchParams();
+      params.set('searchType', searchType);
+      params.set('searchKeyword', searchKeyword);
+      params.set('page', '1');
+
+      window.location.href = `?${params.toString()}`;
+    }
+
+    function downloadExcel() {
+      alertMessage('엑셀 다운로드 (Mock 모드)', 'info');
+      // 실제 구현: window.location.href = '/api/v1/export/excel';
+    }
+  </script>
+</body>
+</html>

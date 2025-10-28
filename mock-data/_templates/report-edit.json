@@ -1,0 +1,77 @@
+{
+  "pageTitle": "결과보고 수정",
+  "breadcrumb": "홈 > 결과보고 > 수정",
+  "report": {
+    "id": 1,
+    "businessName": "학생 중심 미래교육 지원사업",
+    "businessNumber": "2025-선택-01",
+    "businessYear": 2025,
+    "supportAmount": 5000000,
+    "operationStartDate": "2025-03-01",
+    "operationEndDate": "2025-10-31",
+    "operationContent": "2025년 3월부터 10월까지 학생 중심 미래교육 프로그램을 운영하였습니다.\n\n주요 활동 내용:\n- AI 교육 프로그램 운영 (20회)\n- 메타버스 활용 수업 진행 (15회)\n- 학생 주도 프로젝트 수업 (10회)\n\n참여 현황:\n총 150명의 학생이 참여하였으며, 만족도 조사 결과 95%의 긍정적 반응을 얻었습니다.",
+    "achievements": "학생들의 자기주도 학습 능력이 향상되었으며, 디지털 리터러시 역량이 강화되었습니다.\n\n구체적 성과:\n- 학업 성취도 평균 15% 향상\n- 디지털 활용 능력 테스트 점수 20% 상승\n- 학생 참여도 및 만족도 95% 달성",
+    "executionItems": [
+      {
+        "id": 1,
+        "no": 1,
+        "item": "강사비",
+        "description": "외부 전문 강사 초빙 (250,000원 × 10회)",
+        "amount": 2500000
+      },
+      {
+        "id": 2,
+        "no": 2,
+        "item": "재료비",
+        "description": "AI 교육 키트 구매 (50,000원 × 30개)",
+        "amount": 1500000
+      },
+      {
+        "id": 3,
+        "no": 3,
+        "item": "장비비",
+        "description": "VR 헤드셋 임대료 (150,000원 × 5개월)",
+        "amount": 750000
+      },
+      {
+        "id": 4,
+        "no": 4,
+        "item": "기타 운영비",
+        "description": "간식비, 인쇄비 등",
+        "amount": 100000
+      }
+    ],
+    "operationFiles": [
+      {
+        "id": 101,
+        "fileName": "운영보고서_학생중심미래교육.pdf",
+        "fileExtension": "pdf",
+        "fileSize": 2097152,
+        "fileSizeFormatted": "2.0 MB"
+      },
+      {
+        "id": 102,
+        "fileName": "활동사진모음.zip",
+        "fileExtension": "zip",
+        "fileSize": 15728640,
+        "fileSizeFormatted": "15.0 MB"
+      }
+    ],
+    "settlementFiles": [
+      {
+        "id": 201,
+        "fileName": "정산보고서_학생중심미래교육.xlsx",
+        "fileExtension": "xlsx",
+        "fileSize": 524288,
+        "fileSizeFormatted": "512 KB"
+      },
+      {
+        "id": 202,
+        "fileName": "증빙자료_영수증모음.pdf",
+        "fileExtension": "pdf",
+        "fileSize": 3145728,
+        "fileSizeFormatted": "3.0 MB"
+      }
+    ]
+  }
+}

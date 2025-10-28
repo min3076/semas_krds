@@ -1,0 +1,158 @@
+/**
+ * Design Tokens - 디자인 토큰
+ * 충청남도교육청 단위학교 사업선택제 시스템
+ *
+ * 모든 CSS 파일에서 사용되는 공통 변수 정의
+ */
+
+:root {
+  /* ==================== Colors ==================== */
+
+  /* Primary Colors */
+  --primary: #667eea;
+  --primary-dark: #5568d3;
+  --primary-light: #f0f3ff;
+  --primary-gradient-start: #667eea;
+  --primary-gradient-end: #764ba2;
+
+  /* Secondary */
+  --secondary: #764ba2;
+  --accent: #6f42c1;
+
+  /* Semantic Colors - Success */
+  --success: #28a745;
+  --success-bg: #d4edda;
+  --success-text: #155724;
+  --success-border: #c3e6cb;
+
+  /* Semantic Colors - Warning */
+  --warning: #ffc107;
+  --warning-bg: #fff3cd;
+  --warning-text: #856404;
+  --warning-border: #ffeaa7;
+
+  /* Semantic Colors - Danger */
+  --danger: #dc3545;
+  --danger-bg: #f8d7da;
+  --danger-text: #721c24;
+  --danger-border: #f5c6cb;
+
+  /* Semantic Colors - Info */
+  --info: #17a2b8;
+  --info-bg: #d1ecf1;
+  --info-text: #0c5460;
+  --info-border: #bee5eb;
+
+  /* Neutral Grays */
+  --gray-100: #f8f9fa;
+  --gray-200: #e9ecef;
+  --gray-300: #dee2e6;
+  --gray-400: #ced4da;
+  --gray-500: #adb5bd;
+  --gray-600: #6c757d;
+  --gray-700: #495057;
+  --gray-800: #343a40;
+  --gray-900: #212529;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  /* ==================== Spacing ==================== */
+
+  --spacing-xs: 0.25rem;    /* 4px */
+  --spacing-sm: 0.5rem;     /* 8px */
+  --spacing-md: 1rem;       /* 16px */
+  --spacing-lg: 1.5rem;     /* 24px */
+  --spacing-xl: 2rem;       /* 32px */
+  --spacing-2xl: 2.5rem;    /* 40px */
+  --spacing-3xl: 3rem;      /* 48px */
+
+  /* ==================== Typography ==================== */
+
+  /* Font Families */
+  --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+
+  /* Font Sizes */
+  --font-xs: 0.75rem;       /* 12px */
+  --font-sm: 0.875rem;      /* 14px */
+  --font-base: 1rem;        /* 16px */
+  --font-lg: 1.125rem;      /* 18px */
+  --font-xl: 1.25rem;       /* 20px */
+  --font-2xl: 1.5rem;       /* 24px */
+  --font-3xl: 1.75rem;      /* 28px */
+  --font-4xl: 2rem;         /* 32px */
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 1.8;
+
+  /* ==================== Border Radius ==================== */
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;     /* 4px */
+  --radius-md: 0.5rem;      /* 8px */
+  --radius-lg: 0.625rem;    /* 10px */
+  --radius-xl: 0.75rem;     /* 12px */
+  --radius-2xl: 1rem;       /* 16px */
+  --radius-full: 9999px;
+
+  /* ==================== Shadows ==================== */
+
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-2xl: 0 12px 32px rgba(0, 0, 0, 0.2);
+
+  /* ==================== Z-Index ==================== */
+
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+
+  /* ==================== Transitions ==================== */
+
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 250ms ease-in-out;
+  --transition-slow: 350ms ease-in-out;
+
+  /* ==================== Layout ==================== */
+
+  --container-max-width: 1200px;
+  --sidebar-width: 250px;
+  --header-height: 60px;
+
+  /* ==================== Breakpoints (for reference) ==================== */
+  /* 실제 사용은 @media 쿼리에서 */
+
+  /* --breakpoint-xs: 0; */
+  /* --breakpoint-sm: 576px; */
+  /* --breakpoint-md: 768px; */
+  /* --breakpoint-lg: 992px; */
+  /* --breakpoint-xl: 1200px; */
+  /* --breakpoint-2xl: 1400px; */
+}
+
+/* Dark Mode Support (향후 확장) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark mode variables will be defined here if needed */
+  }
+}

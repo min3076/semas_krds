@@ -1,0 +1,178 @@
+/**
+ * Headers Component
+ * 페이지 헤더 스타일
+ */
+
+/* ==================== Page Header ==================== */
+
+.page-header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--primary);
+}
+
+.breadcrumb-text {
+  font-size: var(--font-sm);
+  color: var(--gray-600);
+  margin-bottom: var(--spacing-sm);
+  font-weight: var(--font-normal);
+}
+
+.page-header h1 {
+  font-size: var(--font-2xl);
+  font-weight: var(--font-bold);
+  color: var(--gray-900);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.page-header h1 i {
+  color: var(--primary);
+  font-size: 1.2em;
+}
+
+/* ==================== Detail Header (상세 페이지용 그라데이션 헤더) ==================== */
+
+.detail-header {
+  background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
+  color: var(--white);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.detail-title {
+  font-size: var(--font-3xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--spacing-md);
+  color: var(--white);
+  line-height: var(--leading-tight);
+}
+
+.detail-meta {
+  display: flex;
+  gap: var(--spacing-lg);
+  font-size: var(--font-sm);
+  opacity: 0.95;
+  flex-wrap: wrap;
+}
+
+.detail-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.detail-meta-item i {
+  font-size: 1.1em;
+  opacity: 0.9;
+}
+
+/* ==================== Section Header ==================== */
+
+.section-header {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.section-header h2 {
+  font-size: var(--font-xl);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.section-header h2 i {
+  color: var(--primary);
+  font-size: 0.9em;
+}
+
+.section-header p {
+  margin: var(--spacing-xs) 0 0;
+  color: var(--gray-600);
+  font-size: var(--font-sm);
+}
+
+/* ==================== Card Header ==================== */
+
+.card-header {
+  background: var(--gray-100);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--gray-300);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.card-header h3 {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+  margin: 0;
+}
+
+/* ==================== Attachment Header ==================== */
+
+.attachment-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-base);
+  font-weight: var(--font-semibold);
+  color: var(--gray-800);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.attachment-header i {
+  color: var(--primary);
+  font-size: 1.2em;
+}
+
+/* ==================== Responsive ==================== */
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: var(--font-xl);
+  }
+
+  .detail-header {
+    padding: var(--spacing-lg);
+  }
+
+  .detail-title {
+    font-size: var(--font-2xl);
+  }
+
+  .detail-meta {
+    gap: var(--spacing-md);
+    font-size: var(--font-xs);
+  }
+
+  .section-header h2 {
+    font-size: var(--font-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .breadcrumb-text {
+    font-size: var(--font-xs);
+  }
+
+  .page-header h1 {
+    font-size: var(--font-lg);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-meta {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+}

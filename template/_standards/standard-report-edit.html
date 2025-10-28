@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <title th:text="${pageTitle}">결과보고 제출</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../../assets/css/main.css" rel="stylesheet">
+  <link href="../../assets/css/proposal.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container-fluid p-4">
+    <div class="page-header">
+      <h1><i class="bi bi-file-earmark-plus"></i> <span th:text="${pageTitle}">결과보고 제출</span></h1>
+    </div>
+
+    <form id="reportForm" class="proposal-form">
+      <!-- 사업 정보 (읽기 전용) -->
+      <div class="proposal-info-readonly mb-3 p-3 bg-light rounded">
+        <h5>사업 정보</h5>
+        <p><strong>사업명:</strong> <span th:text="${business.businessName}">사업명</span></p>
+        <p><strong>사업번호:</strong> <span th:text="${business.businessNumber}">사업번호</span></p>
+        <p><strong>지원금액:</strong> <span th:text="${#numbers.formatInteger(business.supportAmount, 0, 'COMMA')}+'원'">0원</span></p>
+      </div>
+
+      <!-- 운영 결과 -->
+      <div class="form-section">
+        <h4 class="form-section-title">운영 결과</h4>
+        <div class="mb-3">
+          <label class="form-label required">운영 기간</label>
+          <div class="row">
+            <div class="col-md-6">
+              <input type="date" class="form-control" id="operationStartDate" required>
+            </div>
+            <div class="col-md-6">
+              <input type="date" class="form-control" id="operationEndDate" required>
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label required">운영 내용</label>
+          <textarea class="form-control" id="operationContent" rows="10" placeholder="사업 운영 내용을 상세히 기술하세요" required></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label required">성과 및 효과</label>
+          <textarea class="form-control" id="achievements" rows="5" placeholder="사업의 성과와 효과를 기술하세요" required></textarea>
+        </div>
+      </div>
+
+      <!-- 집행 내역 -->
+      <div class="form-section">
+        <h4 class="form-section-title">예산 집행 내역</h4>
+        <div id="executionItems"></div>
+        <button type="button" class="btn btn-secondary btn-sm mt-2" onclick="addExecutionItem()">
+          <i class="bi bi-plus"></i> 항목 추가
+        </button>
+        <div class="budget-total mt-3">
+          <div class="row">
+            <div class="col-md-4">
+              <span class="budget-total-label">집행 합계</span>
+              <span class="budget-total-value" id="executionTotal">0원</span>
+            </div>
+            <div class="col-md-4">
+              <span class="budget-total-label">지원금액</span>
+              <span class="budget-total-value" th:text="${#numbers.formatInteger(business.supportAmount, 0, 'COMMA')}+'원'">0원</span>
+            </div>
+            <div class="col-md-4">
+              <span class="budget-total-label">잔액</span>
+              <span class="budget-total-value" id="remainAmount">0원</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 파일 업로드 -->
+      <div class="form-section">
+        <h4 class="form-section-title">운영 보고서 첨부</h4>
+        <p class="text-muted mb-2">운영 보고서를 첨부해주세요 (필수)</p>
+        <div class="file-upload-section">
+          <div class="file-upload-icon"><i class="bi bi-cloud-upload"></i></div>
+          <p class="file-upload-text">파일을 선택하거나 드래그하세요</p>
+          <p class="file-upload-hint">최대 100MB, 여러 파일 가능</p>
+          <input type="file" class="form-control" id="operationFileInput" multiple style="display:none">
+          <button type="button" class="btn btn-primary" onclick="document.querySelector('#operationFileInput').click()">파일 선택</button>
+        </div>
+        <div id="operationFileList" class="file-list"></div>
+      </div>
+
+      <div class="form-section">
+        <h4 class="form-section-title">정산 보고서 첨부</h4>
+        <p class="text-muted mb-2">정산 보고서를 첨부해주세요 (필수)</p>
+        <div class="file-upload-section">
+          <div class="file-upload-icon"><i class="bi bi-cloud-upload"></i></div>
+          <p class="file-upload-text">파일을 선택하거나 드래그하세요</p>
+          <p class="file-upload-hint">최대 100MB, 여러 파일 가능</p>
+          <input type="file" class="form-control" id="settlementFileInput" multiple style="display:none">
+          <button type="button" class="btn btn-primary" onclick="document.querySelector('#settlementFileInput').click()">파일 선택</button>
+        </div>
+        <div id="settlementFileList" class="file-list"></div>
+      </div>
+
+      <!-- 결재 라인 선택 -->
+      <div class="form-section">
+        <h4 class="form-section-title">결재 라인 설정</h4>
+
+        <!-- 결재 라인 선택 -->
+        <div class="approval-section">
+          <label class="form-label required">결재 라인</label>
+          <p class="text-muted small mb-2">클릭하여 결재 라인을 선택/해제할 수 있습니다. 여러 명 선택 가능합니다. (기본값: 전체 선택)</p>
+          <p class="text-muted small mb-2">※ 선택된 인원 중 가장 높은 직급자가 자동으로 최종 결재자로 지정됩니다.</p>
+          <div class="approver-cards" id="approvalLineCards">
+            <!-- 동적으로 렌더링됨 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 버튼 -->
+      <div class="d-flex justify-content-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="location.href='list.html'">취소</button>
+        <div>
+          <button type="button" class="btn btn-warning me-2" onclick="saveDraft()">임시저장</button>
+          <button type="submit" class="btn btn-success">결재요청</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script th:remove="all" src="../../assets/js/api.js"></script>
+  <script th:remove="all" src="../../assets/js/common.js"></script>
+  <script th:remove="all" src="../../assets/js/board.js"></script>
+  <script th:remove="all" src="../../assets/js/proposal.js"></script>
+  <script th:remove="all">
+    let operationFileUploader, settlementFileUploader;
+    let executionItems = [];
+    const supportAmount = 5000000; // 실제로는 서버에서 전달받음
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 표준 템플릿용 JSON 명시적 로드
+      const data = await loadMockData('_templates/report-create.json');
+      document.title = data.pageTitle;
+
+      operationFileUploader = initFileUpload('#operationFileInput', '#operationFileList');
+      settlementFileUploader = initFileUpload('#settlementFileInput', '#settlementFileList');
+
+      addExecutionItem(); // 초기 1개 항목
+
+      // 결재 라인 선택 초기화
+      await initApprovalLineSelection();
+    });
+
+    function addExecutionItem() {
+      const container = document.querySelector('#executionItems');
+      if (!container) return;
+
+      const itemIndex = executionItems.length + 1;
+      const item = {
+        id: Date.now(),
+        no: itemIndex,
+        item: '',
+        description: '',
+        amount: 0
+      };
+
+      executionItems.push(item);
+
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'budget-item';
+      itemDiv.dataset.id = item.id;
+      itemDiv.innerHTML = `
+        <div class="budget-item-no">${itemIndex}</div>
+        <input type="text" class="form-control" data-field="item" placeholder="항목명 (예: 강사비, 재료비)" required>
+        <input type="text" class="form-control" data-field="description" placeholder="산출근거 (예: 50,000원 × 10회)" required>
+        <input type="number" class="form-control" data-field="amount" placeholder="금액" min="0" required>
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeExecutionItem(${item.id})">
+          <i class="bi bi-trash"></i>
+        </button>
+      `;
+
+      const amountInput = itemDiv.querySelector('[data-field="amount"]');
+      amountInput.addEventListener('input', () => {
+        const itemData = executionItems.find(i => i.id === item.id);
+        if (itemData) {
+          itemData.amount = Number(amountInput.value) || 0;
+        }
+        calculateExecutionTotal();
+      });
+
+      itemDiv.querySelectorAll('[data-field]').forEach(input => {
+        input.addEventListener('change', () => {
+          const field = input.dataset.field;
+          const itemData = executionItems.find(i => i.id === item.id);
+          if (itemData) {
+            itemData[field] = input.value;
+          }
+        });
+      });
+
+      container.appendChild(itemDiv);
+      updateExecutionItemNumbers();
+    }
+
+    function removeExecutionItem(id) {
+      const index = executionItems.findIndex(item => item.id === id);
+      if (index > -1) {
+        executionItems.splice(index, 1);
+      }
+
+      const itemDiv = document.querySelector(`.budget-item[data-id="${id}"]`);
+      if (itemDiv) {
+        itemDiv.remove();
+      }
+
+      updateExecutionItemNumbers();
+      calculateExecutionTotal();
+    }
+
+    function updateExecutionItemNumbers() {
+      const container = document.querySelector('#executionItems');
+      if (!container) return;
+
+      const items = container.querySelectorAll('.budget-item');
+      items.forEach((itemDiv, index) => {
+        const noDiv = itemDiv.querySelector('.budget-item-no');
+        if (noDiv) {
+          noDiv.textContent = index + 1;
+        }
+
+        const id = Number(itemDiv.dataset.id);
+        const itemData = executionItems.find(i => i.id === id);
+        if (itemData) {
+          itemData.no = index + 1;
+        }
+      });
+    }
+
+    function calculateExecutionTotal() {
+      const total = executionItems.reduce((sum, item) => sum + (item.amount || 0), 0);
+      const remain = supportAmount - total;
+
+      const totalEl = document.querySelector('#executionTotal');
+      const remainEl = document.querySelector('#remainAmount');
+
+      if (totalEl) {
+        totalEl.textContent = formatCurrency(total);
+      }
+      if (remainEl) {
+        remainEl.textContent = formatCurrency(remain);
+        remainEl.style.color = remain < 0 ? 'red' : 'inherit';
+      }
+
+      return total;
+    }
+
+    document.querySelector('#reportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // 최종 결재자 선택 확인
+      const approvalLine = getSelectedApprovalLine();
+      if (!approvalLine.find(step => step.isFinal)) {
+        alertMessage('최종 결재자를 선택해주세요.', 'warning');
+        return;
+      }
+
+      const formData = {
+        operationStartDate: document.querySelector('#operationStartDate').value,
+        operationEndDate: document.querySelector('#operationEndDate').value,
+        operationContent: document.querySelector('#operationContent').value,
+        achievements: document.querySelector('#achievements').value,
+        executionItems: executionItems,
+        operationFiles: operationFileUploader.getFiles(),
+        settlementFiles: settlementFileUploader.getFiles(),
+        approvalLine: approvalLine
+      };
+
+      // 유효성 검사
+      if (!formData.operationFiles || formData.operationFiles.length === 0) {
+        alertMessage('운영 보고서를 첨부해주세요.', 'warning');
+        return;
+      }
+
+      if (!formData.settlementFiles || formData.settlementFiles.length === 0) {
+        alertMessage('정산 보고서를 첨부해주세요.', 'warning');
+        return;
+      }
+
+      if (executionItems.length === 0) {
+        alertMessage('예산 집행 내역을 입력해주세요.', 'warning');
+        return;
+      }
+
+      showLoading('제출 중...');
+      try {
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        alertMessage('결과보고가 제출되었습니다.', 'success');
+        setTimeout(() => window.location.href = 'list.html', 1500);
+      } catch (error) {
+        alertMessage('제출에 실패했습니다.', 'danger');
+      } finally {
+        hideLoading();
+      }
+    });
+
+    async function saveDraft() {
+      showLoading('임시저장 중...');
+      try {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        alertMessage('임시저장되었습니다.', 'success');
+      } catch (error) {
+        alertMessage('임시저장에 실패했습니다.', 'danger');
+      } finally {
+        hideLoading();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/**
+ * Tabs Component
+ * 충청남도교육청 단위학교 사업선택제 시스템
+ *
+ * 탭 메뉴 스타일
+ */
+
+/* ==================== Tab Menu ==================== */
+
+.tab-menu {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--gray-200);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-item {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  text-decoration: none;
+  color: var(--gray-600);
+  font-weight: var(--font-medium);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tab-item:hover {
+  background: var(--gray-200);
+  color: var(--gray-800);
+  text-decoration: none;
+}
+
+.tab-item.active {
+  background: var(--white);
+  color: var(--primary);
+  border-color: var(--primary);
+  border-bottom: 2px solid var(--white);
+  margin-bottom: -2px;
+  font-weight: var(--font-semibold);
+}
+
+.tab-item:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* ==================== Tab Content ==================== */
+
+.tab-content {
+  padding: var(--spacing-lg);
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+/* ==================== Tab Variants ==================== */
+
+/* Pills Style */
+.tab-menu.pills {
+  border-bottom: none;
+  gap: var(--spacing-xs);
+}
+
+.tab-menu.pills .tab-item {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  margin-bottom: 0;
+}
+
+.tab-menu.pills .tab-item.active {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+/* Vertical Tabs */
+.tab-menu.vertical {
+  flex-direction: column;
+  border-bottom: none;
+  border-right: 2px solid var(--gray-200);
+  margin-bottom: 0;
+  margin-right: var(--spacing-lg);
+}
+
+.tab-menu.vertical .tab-item {
+  border-right: none;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.tab-menu.vertical .tab-item.active {
+  border-right: 2px solid var(--white);
+  margin-right: -2px;
+  margin-bottom: 0;
+}
+
+/* ==================== Tab with Icons ==================== */
+
+.tab-item i {
+  margin-right: var(--spacing-xs);
+}
+
+/* ==================== Tab Count Badge ==================== */
+
+.tab-item .count {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  margin-left: var(--spacing-xs);
+  font-size: var(--font-xs);
+  font-weight: var(--font-semibold);
+  color: var(--white);
+  background: var(--gray-500);
+  border-radius: var(--radius-full);
+}
+
+.tab-item.active .count {
+  background: var(--primary-dark);
+}
+
+/* ==================== Responsive ==================== */
+
+@media (max-width: 768px) {
+  .tab-menu {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-item {
+    flex-shrink: 0;
+  }
+
+  .tab-menu.vertical {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 2px solid var(--gray-200);
+    margin-right: 0;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .tab-menu.vertical .tab-item {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border-right: 1px solid var(--gray-300);
+  }
+
+  .tab-menu.vertical .tab-item.active {
+    border-bottom: 2px solid var(--white);
+    border-right: 1px solid var(--primary);
+    margin-right: 0;
+    margin-bottom: -2px;
+  }
+}

@@ -1,0 +1,251 @@
+/**
+ * Board CSS - 게시판 전용 스타일
+ * 충청남도교육청 단위학교 사업선택제 시스템
+ *
+ * 게시판 (공지사항, 자료실, Q&A) 전용 스타일
+ * 사용법: <link href="../../assets/css/board.css" rel="stylesheet">
+ */
+
+/* ==================== Board List ==================== */
+
+.board-list {
+  margin-top: var(--spacing-lg);
+}
+
+.board-item {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.board-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.board-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.board-item-title {
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.board-item-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: var(--font-sm);
+  color: var(--gray-600);
+}
+
+.board-item-content {
+  color: var(--gray-700);
+  line-height: var(--leading-relaxed);
+  margin-top: var(--spacing-sm);
+}
+
+/* ==================== Board Detail ==================== */
+
+.board-detail {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.board-detail-header {
+  border-bottom: 2px solid var(--gray-200);
+  padding-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.board-detail-title {
+  font-size: var(--font-3xl);
+  font-weight: var(--font-bold);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.board-detail-meta {
+  display: flex;
+  gap: var(--spacing-lg);
+  font-size: var(--font-sm);
+  color: var(--gray-600);
+}
+
+.board-detail-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.board-detail-content {
+  min-height: 200px;
+  color: var(--gray-800);
+  line-height: var(--leading-loose);
+  margin-bottom: var(--spacing-xl);
+}
+
+.board-detail-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: var(--spacing-md) 0;
+}
+
+/* ==================== Attachments ==================== */
+
+.attachments-section {
+  background: var(--gray-100);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.attachments-title {
+  font-size: var(--font-base);
+  font-weight: var(--font-semibold);
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-sm);
+  transition: all var(--transition-fast);
+}
+
+.attachment-item:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.attachment-item:last-child {
+  margin-bottom: 0;
+}
+
+.attachment-icon {
+  font-size: var(--font-2xl);
+  color: var(--primary);
+}
+
+.attachment-info {
+  flex: 1;
+}
+
+.attachment-name {
+  font-weight: var(--font-medium);
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+
+.attachment-size {
+  font-size: var(--font-xs);
+  color: var(--gray-600);
+}
+
+/* ==================== Navigation (이전글/다음글) ==================== */
+
+.board-navigation {
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--spacing-lg);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--gray-200);
+  transition: all var(--transition-fast);
+}
+
+.nav-item:last-child {
+  border-bottom: none;
+}
+
+.nav-item:hover {
+  background: var(--gray-100);
+}
+
+.nav-label {
+  width: 80px;
+  font-weight: var(--font-medium);
+  color: var(--gray-700);
+  flex-shrink: 0;
+}
+
+.nav-title {
+  flex: 1;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-title:hover {
+  text-decoration: underline;
+}
+
+/* ==================== Pinned Notice ==================== */
+
+.pinned {
+  background-color: var(--primary-light) !important;
+  border-left: 4px solid var(--primary) !important;
+}
+
+.notice-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background: var(--danger);
+  color: var(--white);
+  font-size: var(--font-xs);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-sm);
+  margin-right: var(--spacing-xs);
+}
+
+/* ==================== Responsive ==================== */
+
+@media (max-width: 768px) {
+  .board-item-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .board-detail-meta {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .board-detail-title {
+    font-size: var(--font-2xl);
+  }
+
+  .nav-label {
+    width: 60px;
+    font-size: var(--font-xs);
+  }
+
+  .nav-title {
+    font-size: var(--font-sm);
+  }
+}

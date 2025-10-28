@@ -1,0 +1,37 @@
+{
+  "pageTitle": "사업 수정",
+  "breadcrumb": "홈 > 사업관리 > 수정",
+  "businessYears": [2025, 2024, 2023],
+  "proposal": {
+    "id": 1,
+    "businessNumber": "2025-001",
+    "businessName": "학생 중심 미래교육 지원사업",
+    "businessYear": 2025,
+    "department": "교육정책과",
+    "supervisor": "김철수",
+    "contact": "041-123-4567",
+    "budget": 50000000,
+    "avgSupport": 5000000,
+    "targetSchools": 10,
+    "description": "학생 중심 미래교육을 지원하는 사업입니다.\n\n주요 내용:\n- 교육 프로그램 운영비 지원\n- 교구 및 자료 구입비 지원",
+    "attachments": [
+      {
+        "id": 1,
+        "fileName": "사업계획서.pdf",
+        "fileSizeFormatted": "2.0 MB"
+      }
+    ]
+  },
+  "history": [
+    {
+      "modifiedAt": "2025-10-21T10:00:00",
+      "modifiedBy": "김철수",
+      "note": "예산액 수정"
+    },
+    {
+      "modifiedAt": "2025-10-20T15:30:00",
+      "modifiedBy": "박영희",
+      "note": "사업 설명 보완"
+    }
+  ]
+}

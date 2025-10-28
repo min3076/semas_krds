@@ -1,0 +1,35 @@
+{
+  "pageTitle": "결과보고 제출",
+  "breadcrumb": "홈 > 결과보고 > 제출",
+  "business": {
+    "id": 1,
+    "businessName": "학생 중심 미래교육 지원사업",
+    "businessNumber": "2025-선택-01",
+    "businessYear": 2025,
+    "supportAmount": 5000000
+  },
+  "approvalLine": [
+    {
+      "step": 1,
+      "label": "기안",
+      "role": "신청",
+      "name": "홍길동 교사",
+      "isFinal": false
+    },
+    {
+      "step": 2,
+      "label": "검토",
+      "role": "검토",
+      "name": "김교감 교감",
+      "isFinal": false
+    },
+    
+    {
+      "step": 3,
+      "label": "결재",
+      "role": "결재",
+      "name": "교장",
+      "isFinal": true
+    }
+  ]
+}

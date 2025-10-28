@@ -1,0 +1,713 @@
+{
+  "pageTitle": "결과보고 목록",
+  "reportTypes": [
+    {
+      "value": "all",
+      "label": "전체",
+      "active": true
+    },
+    {
+      "value": "operation",
+      "label": "운영보고",
+      "active": false
+    },
+    {
+      "value": "settlement",
+      "label": "정산보고",
+      "active": false
+    }
+  ],
+  "businessYears": [
+    2025,
+    2024,
+    2023
+  ],
+  "reportStatuses": [
+    {
+      "value": "submitted",
+      "label": "제출완료"
+    },
+    {
+      "value": "reviewing",
+      "label": "검토중"
+    },
+    {
+      "value": "approved",
+      "label": "승인완료"
+    },
+    {
+      "value": "rejected",
+      "label": "반려"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "businessYear": 2025,
+      "businessName": "학교 교육과정 운영 지원",
+      "schoolName": "충남고등학교",
+      "teacherName": "김교사",
+      "supportAmount": 1000000,
+      "submittedAt": "2025-01-01T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 2,
+      "businessYear": 2025,
+      "businessName": "창의인성 체험활동 지원",
+      "schoolName": "천안중학교",
+      "teacherName": "이교사",
+      "supportAmount": 3100000,
+      "submittedAt": "2025-01-04T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 3,
+      "businessYear": 2025,
+      "businessName": "독서교육 활성화 사업",
+      "schoolName": "아산초등학교",
+      "teacherName": "박교사",
+      "supportAmount": 800000,
+      "submittedAt": "2025-01-07T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 4,
+      "businessYear": 2025,
+      "businessName": "학교스포츠클럽 운영",
+      "schoolName": "서산고등학교",
+      "teacherName": "최교사",
+      "supportAmount": 3200000,
+      "submittedAt": "2025-01-10T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 5,
+      "businessYear": 2025,
+      "businessName": "방과후학교 운영 지원",
+      "schoolName": "논산중학교",
+      "teacherName": "정교사",
+      "supportAmount": 2000000,
+      "submittedAt": "2025-01-13T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 6,
+      "businessYear": 2025,
+      "businessName": "진로진학 상담실 운영",
+      "schoolName": "공주초등학교",
+      "teacherName": "강교사",
+      "supportAmount": 1400000,
+      "submittedAt": "2025-01-16T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 7,
+      "businessYear": 2025,
+      "businessName": "학교폭력 예방 프로그램",
+      "schoolName": "보령고등학교",
+      "teacherName": "윤교사",
+      "supportAmount": 2100000,
+      "submittedAt": "2025-01-19T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 8,
+      "businessYear": 2025,
+      "businessName": "예술교육 활성화 지원",
+      "schoolName": "당진중학교",
+      "teacherName": "장교사",
+      "supportAmount": 3300000,
+      "submittedAt": "2025-01-22T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 9,
+      "businessYear": 2025,
+      "businessName": "과학교육 실험실 현대화",
+      "schoolName": "홍성초등학교",
+      "teacherName": "임교사",
+      "supportAmount": 2800000,
+      "submittedAt": "2025-01-25T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 10,
+      "businessYear": 2025,
+      "businessName": "학생 건강증진 사업",
+      "schoolName": "예산고등학교",
+      "teacherName": "한교사",
+      "supportAmount": 2300000,
+      "submittedAt": "2025-01-28T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 11,
+      "businessYear": 2025,
+      "businessName": "교육복지 우선 지원",
+      "schoolName": "태안중학교",
+      "teacherName": "김교사",
+      "supportAmount": 700000,
+      "submittedAt": "2025-01-31T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 12,
+      "businessYear": 2025,
+      "businessName": "특수교육 대상 학생 지원",
+      "schoolName": "계룡초등학교",
+      "teacherName": "이교사",
+      "supportAmount": 2800000,
+      "submittedAt": "2025-02-03T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 13,
+      "businessYear": 2025,
+      "businessName": "다문화가정 학생 지원",
+      "schoolName": "금산고등학교",
+      "teacherName": "박교사",
+      "supportAmount": 800000,
+      "submittedAt": "2025-02-06T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 14,
+      "businessYear": 2025,
+      "businessName": "영재교육 프로그램 운영",
+      "schoolName": "부여중학교",
+      "teacherName": "최교사",
+      "supportAmount": 1800000,
+      "submittedAt": "2025-02-09T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 15,
+      "businessYear": 2025,
+      "businessName": "인성교육 실천 사업",
+      "schoolName": "서천초등학교",
+      "teacherName": "정교사",
+      "supportAmount": 1900000,
+      "submittedAt": "2025-02-12T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 16,
+      "businessYear": 2025,
+      "businessName": "학교 교육과정 운영 지원 2",
+      "schoolName": "충남고등학교",
+      "teacherName": "강교사",
+      "supportAmount": 2600000,
+      "submittedAt": "2025-02-15T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 17,
+      "businessYear": 2025,
+      "businessName": "창의인성 체험활동 지원 2",
+      "schoolName": "천안중학교",
+      "teacherName": "윤교사",
+      "supportAmount": 500000,
+      "submittedAt": "2025-02-18T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 18,
+      "businessYear": 2025,
+      "businessName": "독서교육 활성화 사업 2",
+      "schoolName": "아산초등학교",
+      "teacherName": "장교사",
+      "supportAmount": 2400000,
+      "submittedAt": "2025-02-21T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 19,
+      "businessYear": 2025,
+      "businessName": "학교스포츠클럽 운영 2",
+      "schoolName": "서산고등학교",
+      "teacherName": "임교사",
+      "supportAmount": 1700000,
+      "submittedAt": "2025-02-24T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 20,
+      "businessYear": 2025,
+      "businessName": "방과후학교 운영 지원 2",
+      "schoolName": "논산중학교",
+      "teacherName": "한교사",
+      "supportAmount": 2500000,
+      "submittedAt": "2025-02-27T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 21,
+      "businessYear": 2025,
+      "businessName": "진로진학 상담실 운영 2",
+      "schoolName": "공주초등학교",
+      "teacherName": "김교사",
+      "supportAmount": 700000,
+      "submittedAt": "2025-03-02T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 22,
+      "businessYear": 2025,
+      "businessName": "학교폭력 예방 프로그램 2",
+      "schoolName": "보령고등학교",
+      "teacherName": "이교사",
+      "supportAmount": 800000,
+      "submittedAt": "2025-03-05T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 23,
+      "businessYear": 2025,
+      "businessName": "예술교육 활성화 지원 2",
+      "schoolName": "당진중학교",
+      "teacherName": "박교사",
+      "supportAmount": 1100000,
+      "submittedAt": "2025-03-08T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 24,
+      "businessYear": 2025,
+      "businessName": "과학교육 실험실 현대화 2",
+      "schoolName": "홍성초등학교",
+      "teacherName": "최교사",
+      "supportAmount": 2400000,
+      "submittedAt": "2025-03-11T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 25,
+      "businessYear": 2025,
+      "businessName": "학생 건강증진 사업 2",
+      "schoolName": "예산고등학교",
+      "teacherName": "정교사",
+      "supportAmount": 2800000,
+      "submittedAt": "2025-03-14T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 26,
+      "businessYear": 2025,
+      "businessName": "교육복지 우선 지원 2",
+      "schoolName": "태안중학교",
+      "teacherName": "강교사",
+      "supportAmount": 2300000,
+      "submittedAt": "2025-03-17T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 27,
+      "businessYear": 2025,
+      "businessName": "특수교육 대상 학생 지원 2",
+      "schoolName": "계룡초등학교",
+      "teacherName": "윤교사",
+      "supportAmount": 1000000,
+      "submittedAt": "2025-03-20T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 28,
+      "businessYear": 2025,
+      "businessName": "다문화가정 학생 지원 2",
+      "schoolName": "금산고등학교",
+      "teacherName": "장교사",
+      "supportAmount": 2300000,
+      "submittedAt": "2025-03-23T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 29,
+      "businessYear": 2025,
+      "businessName": "영재교육 프로그램 운영 2",
+      "schoolName": "부여중학교",
+      "teacherName": "임교사",
+      "supportAmount": 2400000,
+      "submittedAt": "2025-03-26T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 30,
+      "businessYear": 2025,
+      "businessName": "인성교육 실천 사업 2",
+      "schoolName": "서천초등학교",
+      "teacherName": "한교사",
+      "supportAmount": 2900000,
+      "submittedAt": "2025-03-29T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 31,
+      "businessYear": 2025,
+      "businessName": "학교 교육과정 운영 지원 3",
+      "schoolName": "충남고등학교",
+      "teacherName": "김교사",
+      "supportAmount": 1700000,
+      "submittedAt": "2025-04-01T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 32,
+      "businessYear": 2025,
+      "businessName": "창의인성 체험활동 지원 3",
+      "schoolName": "천안중학교",
+      "teacherName": "이교사",
+      "supportAmount": 1700000,
+      "submittedAt": "2025-04-04T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 33,
+      "businessYear": 2025,
+      "businessName": "독서교육 활성화 사업 3",
+      "schoolName": "아산초등학교",
+      "teacherName": "박교사",
+      "supportAmount": 2900000,
+      "submittedAt": "2025-04-07T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 34,
+      "businessYear": 2025,
+      "businessName": "학교스포츠클럽 운영 3",
+      "schoolName": "서산고등학교",
+      "teacherName": "최교사",
+      "supportAmount": 1000000,
+      "submittedAt": "2025-04-10T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 35,
+      "businessYear": 2025,
+      "businessName": "방과후학교 운영 지원 3",
+      "schoolName": "논산중학교",
+      "teacherName": "정교사",
+      "supportAmount": 2100000,
+      "submittedAt": "2025-04-13T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 36,
+      "businessYear": 2025,
+      "businessName": "진로진학 상담실 운영 3",
+      "schoolName": "공주초등학교",
+      "teacherName": "강교사",
+      "supportAmount": 3100000,
+      "submittedAt": "2025-04-16T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 37,
+      "businessYear": 2025,
+      "businessName": "학교폭력 예방 프로그램 3",
+      "schoolName": "보령고등학교",
+      "teacherName": "윤교사",
+      "supportAmount": 1500000,
+      "submittedAt": "2025-04-19T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 38,
+      "businessYear": 2025,
+      "businessName": "예술교육 활성화 지원 3",
+      "schoolName": "당진중학교",
+      "teacherName": "장교사",
+      "supportAmount": 2400000,
+      "submittedAt": "2025-04-22T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 39,
+      "businessYear": 2025,
+      "businessName": "과학교육 실험실 현대화 3",
+      "schoolName": "홍성초등학교",
+      "teacherName": "임교사",
+      "supportAmount": 700000,
+      "submittedAt": "2025-04-25T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 40,
+      "businessYear": 2025,
+      "businessName": "학생 건강증진 사업 3",
+      "schoolName": "예산고등학교",
+      "teacherName": "한교사",
+      "supportAmount": 1400000,
+      "submittedAt": "2025-04-28T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 41,
+      "businessYear": 2025,
+      "businessName": "교육복지 우선 지원 3",
+      "schoolName": "태안중학교",
+      "teacherName": "김교사",
+      "supportAmount": 2300000,
+      "submittedAt": "2025-05-01T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 42,
+      "businessYear": 2025,
+      "businessName": "특수교육 대상 학생 지원 3",
+      "schoolName": "계룡초등학교",
+      "teacherName": "이교사",
+      "supportAmount": 2900000,
+      "submittedAt": "2025-05-04T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 43,
+      "businessYear": 2025,
+      "businessName": "다문화가정 학생 지원 3",
+      "schoolName": "금산고등학교",
+      "teacherName": "박교사",
+      "supportAmount": 2400000,
+      "submittedAt": "2025-05-07T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 44,
+      "businessYear": 2025,
+      "businessName": "영재교육 프로그램 운영 3",
+      "schoolName": "부여중학교",
+      "teacherName": "최교사",
+      "supportAmount": 1700000,
+      "submittedAt": "2025-05-10T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 45,
+      "businessYear": 2025,
+      "businessName": "인성교육 실천 사업 3",
+      "schoolName": "서천초등학교",
+      "teacherName": "정교사",
+      "supportAmount": 900000,
+      "submittedAt": "2025-05-13T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 46,
+      "businessYear": 2025,
+      "businessName": "학교 교육과정 운영 지원 4",
+      "schoolName": "충남고등학교",
+      "teacherName": "강교사",
+      "supportAmount": 900000,
+      "submittedAt": "2025-05-16T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 47,
+      "businessYear": 2025,
+      "businessName": "창의인성 체험활동 지원 4",
+      "schoolName": "천안중학교",
+      "teacherName": "윤교사",
+      "supportAmount": 1300000,
+      "submittedAt": "2025-05-19T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 48,
+      "businessYear": 2025,
+      "businessName": "독서교육 활성화 사업 4",
+      "schoolName": "아산초등학교",
+      "teacherName": "장교사",
+      "supportAmount": 1100000,
+      "submittedAt": "2025-05-22T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 49,
+      "businessYear": 2025,
+      "businessName": "학교스포츠클럽 운영 4",
+      "schoolName": "서산고등학교",
+      "teacherName": "임교사",
+      "supportAmount": 800000,
+      "submittedAt": "2025-05-25T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 50,
+      "businessYear": 2025,
+      "businessName": "방과후학교 운영 지원 4",
+      "schoolName": "논산중학교",
+      "teacherName": "한교사",
+      "supportAmount": 2000000,
+      "submittedAt": "2025-05-28T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 51,
+      "businessYear": 2025,
+      "businessName": "진로진학 상담실 운영 4",
+      "schoolName": "공주초등학교",
+      "teacherName": "김교사",
+      "supportAmount": 2900000,
+      "submittedAt": "2025-05-31T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 52,
+      "businessYear": 2025,
+      "businessName": "학교폭력 예방 프로그램 4",
+      "schoolName": "보령고등학교",
+      "teacherName": "이교사",
+      "supportAmount": 900000,
+      "submittedAt": "2025-06-03T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 53,
+      "businessYear": 2025,
+      "businessName": "예술교육 활성화 지원 4",
+      "schoolName": "당진중학교",
+      "teacherName": "박교사",
+      "supportAmount": 2500000,
+      "submittedAt": "2025-06-06T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 54,
+      "businessYear": 2025,
+      "businessName": "과학교육 실험실 현대화 4",
+      "schoolName": "홍성초등학교",
+      "teacherName": "최교사",
+      "supportAmount": 2800000,
+      "submittedAt": "2025-06-09T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 55,
+      "businessYear": 2025,
+      "businessName": "학생 건강증진 사업 4",
+      "schoolName": "예산고등학교",
+      "teacherName": "정교사",
+      "supportAmount": 2100000,
+      "submittedAt": "2025-06-12T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 56,
+      "businessYear": 2025,
+      "businessName": "교육복지 우선 지원 4",
+      "schoolName": "태안중학교",
+      "teacherName": "강교사",
+      "supportAmount": 1700000,
+      "submittedAt": "2025-06-15T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    },
+    {
+      "id": 57,
+      "businessYear": 2025,
+      "businessName": "특수교육 대상 학생 지원 4",
+      "schoolName": "계룡초등학교",
+      "teacherName": "윤교사",
+      "supportAmount": 600000,
+      "submittedAt": "2025-06-18T14:00:00",
+      "status": "submitted",
+      "statusText": "제출완료"
+    },
+    {
+      "id": 58,
+      "businessYear": 2025,
+      "businessName": "다문화가정 학생 지원 4",
+      "schoolName": "금산고등학교",
+      "teacherName": "장교사",
+      "supportAmount": 2500000,
+      "submittedAt": "2025-06-21T14:00:00",
+      "status": "reviewing",
+      "statusText": "검토중"
+    },
+    {
+      "id": 59,
+      "businessYear": 2025,
+      "businessName": "영재교육 프로그램 운영 4",
+      "schoolName": "부여중학교",
+      "teacherName": "임교사",
+      "supportAmount": 1600000,
+      "submittedAt": "2025-06-24T14:00:00",
+      "status": "approved",
+      "statusText": "승인완료"
+    },
+    {
+      "id": 60,
+      "businessYear": 2025,
+      "businessName": "인성교육 실천 사업 4",
+      "schoolName": "서천초등학교",
+      "teacherName": "한교사",
+      "supportAmount": 2700000,
+      "submittedAt": "2025-06-27T14:00:00",
+      "status": "rejected",
+      "statusText": "반려"
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "totalCount": 60,
+    "totalPages": 6,
+    "startPage": 1,
+    "endPage": 5
+  }
+}

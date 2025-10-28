@@ -1,0 +1,76 @@
+{
+  "pageTitle": "결과보고 상세보기",
+  "breadcrumb": "홈 > 결과보고 > 상세보기",
+  "canEdit": true,
+  "canApprove": false,
+  "canReject": false,
+  "report": {
+    "id": 1,
+    "businessYear": 2025,
+    "businessName": "학생 중심 미래교육 지원사업",
+    "businessNumber": "2025-선택-01",
+    "schoolName": "충남고등학교",
+    "teacherName": "김철수",
+    "department": "교무부",
+    "contact": "041-123-4567",
+    "supportAmount": 5000000,
+    "executionAmount": 4850000,
+    "remainAmount": 150000,
+    "submittedAt": "2025-10-15T14:30:00",
+    "status": "submitted",
+    "statusText": "제출완료",
+    "operationResult": "<h5>사업 운영 개요</h5><p>2025년 3월부터 10월까지 학생 중심 미래교육 프로그램을 운영하였습니다.</p><h5>주요 활동 내용</h5><ul><li>AI 교육 프로그램 운영 (20회)</li><li>메타버스 활용 수업 진행 (15회)</li><li>학생 주도 프로젝트 수업 (10회)</li></ul><h5>참여 현황</h5><p>총 150명의 학생이 참여하였으며, 만족도 조사 결과 95%의 긍정적 반응을 얻었습니다.</p><h5>성과 및 효과</h5><p>학생들의 자기주도 학습 능력이 향상되었으며, 디지털 리터러시 역량이 강화되었습니다.</p>",
+    "executionItems": [
+      {
+        "no": 1,
+        "item": "강사비",
+        "description": "외부 전문 강사 초빙 (250,000원 × 10회)",
+        "amount": 2500000
+      },
+      {
+        "no": 2,
+        "item": "재료비",
+        "description": "AI 교육 키트 구매 (50,000원 × 30개)",
+        "amount": 1500000
+      },
+      {
+        "no": 3,
+        "item": "장비비",
+        "description": "VR 헤드셋 임대료 (150,000원 × 5개월)",
+        "amount": 750000
+      },
+      {
+        "no": 4,
+        "item": "기타 운영비",
+        "description": "간식비, 인쇄비 등",
+        "amount": 100000
+      }
+    ],
+    "attachments": [
+      {
+        "id": 1,
+        "fileName": "운영보고서_학생중심미래교육.pdf",
+        "fileExtension": "pdf",
+        "fileSize": 2097152,
+        "fileSizeFormatted": "2.0 MB",
+        "uploadedAt": "2025-10-15T14:30:00"
+      },
+      {
+        "id": 2,
+        "fileName": "정산보고서_학생중심미래교육.xlsx",
+        "fileExtension": "xlsx",
+        "fileSize": 524288,
+        "fileSizeFormatted": "512 KB",
+        "uploadedAt": "2025-10-15T14:30:00"
+      },
+      {
+        "id": 3,
+        "fileName": "활동사진모음.zip",
+        "fileExtension": "zip",
+        "fileSize": 15728640,
+        "fileSizeFormatted": "15.0 MB",
+        "uploadedAt": "2025-10-15T14:32:00"
+      }
+    ]
+  }
+}
